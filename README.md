@@ -20,3 +20,5 @@ Then open http://localhost:4173.
 - `assets/` — local SVG artwork used by the prototype
 
 This is a front-end prototype; video playback, authentication, and data are not connected to a backend yet.
+
+The **Test Video** item in the primary navigation opens the player and provides a direct MP4 test link.

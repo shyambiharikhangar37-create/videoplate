@@ -21,9 +21,13 @@
         <button class="nav-item active" data-view="Discover">Discover</button>
         <button class="nav-item" data-view="Browse">Browse</button>
         <button class="nav-item" data-view="Following">Following</button>
+        <button class="nav-item" id="testVideoLink" data-view="Test Video">Test Video</button>
       </nav>
 
       <div class="top-actions">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
         <label class="search" for="searchInput">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
           <input id="searchInput" type="search" placeholder="Search" autocomplete="off" />
@@ -125,12 +129,20 @@
       <button class="modal-close" id="closePlayer" aria-label="Close player">×</button>
       <div class="modal-player">
         <div class="modal-frame">
-          <img src="./assets/hero.svg" alt="Landscape preview" />
-          <button class="modal-play" aria-label="Play"><span></span></button>
+          <video
+            id="testVideo"
+            controls
+            playsinline
+            preload="metadata"
+            poster="./assets/hero.svg"
+            aria-label="Test video"
+          >
+          </video>
         </div>
         <div class="modal-info">
           <span>NOW PLAYING</span>
           <h3>Beyond the silence</h3>
+          <a class="test-video-link" href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" target="_blank" rel="noopener">Open test video link ↗</a>
         </div>
       </div>
     </div>

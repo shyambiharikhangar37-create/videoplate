@@ -80,7 +80,20 @@ document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
     button.classList.add("active");
+    document.querySelector(".main-nav").classList.remove("open");
+    document.getElementById("navToggle").setAttribute("aria-expanded", "false");
+
+    const destinations = { Discover: "featured", Browse: "trending", Following: "live" };
+    if (destinations[button.dataset.view]) {
+      document.getElementById(destinations[button.dataset.view])?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
+});
+
+document.getElementById("navToggle").addEventListener("click", event => {
+  const nav = document.querySelector(".main-nav");
+  const isOpen = nav.classList.toggle("open");
+  event.currentTarget.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.querySelectorAll(".rail-button[data-scroll]").forEach(button => {
@@ -101,15 +114,25 @@ document.getElementById("playHero").addEventListener("click", () => {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
 });
+document.getElementById("testVideoLink").addEventListener("click", () => {
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.getElementById("testVideo").play().catch(() => {});
+});
 document.getElementById("closePlayer").addEventListener("click", () => {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
+  document.getElementById("testVideo").pause();
 });
 modal.addEventListener("click", event => {
   if (event.target === modal) document.getElementById("closePlayer").click();
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") modal.classList.remove("open");
+  if (event.key === "Escape") {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.getElementById("testVideo").pause();
+  }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     document.getElementById("searchInput").focus();
@@ -122,5 +145,10 @@ document.getElementById("trendPrev").addEventListener("click", () => trendGrid.s
 
 document.querySelector(".notification-button").addEventListener("click", () => showToast("You're all caught up"));
 document.querySelectorAll(".video-card, .live-card, .collection-card").forEach(card => {
-  card.addEventListener("click", () => showToast("Opening preview"));
+  card.addEventListener("click", () => {
+    const title = card.querySelector("h3")?.textContent;
+    if (title) document.querySelector(".modal-info h3").textContent = title;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  });
 });
